@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Grade Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Student tools</p>
+        <h1>Grade Calculator</h1>
+      </div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+        <span aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <section class="card" aria-labelledby="weightedHeading">
+      <div class="section-heading">
+        <div>
+          <p class="step">01</p>
+          <h2 id="weightedHeading">Weighted grade</h2>
+        </div>
+        <button id="addCategory" class="secondary-button" type="button">+ Add category</button>
+      </div>
+
+      <div class="category-header" aria-hidden="true">
+        <span>Category</span>
+        <span>Grade</span>
+        <span>Weight</span>
+        <span></span>
+      </div>
+      <div id="categoryList" class="category-list"></div>
+
+      <div class="summary-row">
+        <div>
+          <span class="summary-label">Total weight</span>
+          <strong id="totalWeight">0%</strong>
+        </div>
+        <div class="result">
+          <span class="summary-label">Estimated grade</span>
+          <strong id="weightedResult">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="finalHeading">
+      <div class="section-heading">
+        <div>
+          <p class="step">02</p>
+          <h2 id="finalHeading">Final exam score needed</h2>
+        </div>
+      </div>
+
+      <div class="two-column">
+        <label>
+          <span>Current grade</span>
+          <div class="input-with-unit">
+            <input id="currentGrade" type="number" min="0" max="100" step="0.1" placeholder="85">
+            <span>%</span>
+          </div>
+        </label>
+        <label>
+          <span>Final exam weight</span>
+          <div class="input-with-unit">
+            <input id="finalWeight" type="number" min="0" max="100" step="0.1" placeholder="30">
+            <span>%</span>
+          </div>
+        </label>
+        <label>
+          <span>Target grade</span>
+          <div class="input-with-unit">
+            <input id="targetGrade" type="number" min="0" max="100" step="0.1" placeholder="90">
+            <span>%</span>
+          </div>
+        </label>
+      </div>
+
+      <div id="finalResult" class="final-result" aria-live="polite">
+        <span>Enter your grades to calculate</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="calculate" class="primary-button" type="button">Calculate</button>
+      <button id="clearData" class="text-button" type="button">Clear saved data</button>
+    </div>
+  </main>
+
+  <template id="categoryTemplate">
+    <div class="category-row">
+      <input class="category-name" type="text" placeholder="Exams" aria-label="Category name">
+      <div class="input-with-unit">
+        <input class="category-grade" type="number" min="0" max="100" step="0.1" placeholder="85" aria-label="Category grade">
+        <span>%</span>
+      </div>
+      <div class="input-with-unit">
+        <input class="category-weight" type="number" min="0" max="100" step="0.1" placeholder="40" aria-label="Category weight">
+        <span>%</span>
+      </div>
+      <button class="remove-button" type="button" aria-label="Remove category" title="Remove">×</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
